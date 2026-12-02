@@ -33,4 +33,38 @@ print("answer:", top1 * top2 * top3)
 
 "day2"
 
+text = input("Enter letters: ").upper()
+
+total = 0
+current_pos = 0
+
+for i in range(len(text)):
+
+    next_letter = text[i]
+
+    if next_letter == "R":
+        next_pos = 0
+    elif next_letter == "O":
+        next_pos = 1
+    elif next_letter == "Y":
+        next_pos = 2
+    elif next_letter == "G":
+        next_pos = 3
+    elif next_letter == "B":
+        next_pos = 4
+    elif next_letter == "V":
+        next_pos = 5
+
+    jump = next_pos - current_pos
+
+    if jump <= 0:
+        jump += 6
+
+    total += jump
+    current_pos = next_pos
+
+print("Total jumps:", total)
+
+
+
   
